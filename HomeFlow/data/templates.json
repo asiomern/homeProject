@@ -1,0 +1,103 @@
+{
+  "templates": [
+    {
+      "id": "tpl-room-organize",
+      "type": "סידור חדר",
+      "name": "סידור חדר",
+      "description": "תהליך מובנה לסידור, מיון וניקוי יסודי של חדר",
+      "icon": "sparkles",
+      "tasks": [
+        { "title": "צילום המצב הקיים", "category": "ארגון", "priority": "נמוכה", "estimatedDuration": 10 },
+        { "title": "הגדרת מטרת הסידור", "category": "ארגון", "priority": "בינונית", "estimatedDuration": 15 },
+        { "title": "מיון פריטים", "category": "מיון ופינוי", "priority": "גבוהה", "estimatedDuration": 45 },
+        { "title": "הפרדת פריטים למסירה", "category": "מיון ופינוי", "priority": "בינונית", "estimatedDuration": 20 },
+        { "title": "הפרדת פריטים לזריקה", "category": "מיון ופינוי", "priority": "בינונית", "estimatedDuration": 20 },
+        { "title": "ניקוי החדר", "category": "ניקיון", "priority": "גבוהה", "estimatedDuration": 40 },
+        { "title": "ארגון מחדש", "category": "סידור", "priority": "גבוהה", "estimatedDuration": 45 },
+        { "title": "בדיקת פתרונות אחסון", "category": "ארגון", "priority": "נמוכה", "estimatedDuration": 20 },
+        { "title": "סידור סופי", "category": "סידור", "priority": "בינונית", "estimatedDuration": 25 },
+        { "title": "צילום התוצאה", "category": "ארגון", "priority": "נמוכה", "estimatedDuration": 10 }
+      ]
+    },
+    {
+      "id": "tpl-room-upgrade",
+      "type": "שדרוג חדר",
+      "name": "שדרוג חדר",
+      "description": "תכנון, רכישה וביצוע שדרוג מלא של חלל בבית",
+      "icon": "wand-2",
+      "tasks": [
+        { "title": "תיעוד המצב הקיים", "category": "עיצוב", "priority": "נמוכה", "estimatedDuration": 15 },
+        { "title": "מדידת החדר", "category": "עיצוב", "priority": "גבוהה", "estimatedDuration": 30 },
+        { "title": "הגדרת צרכים", "category": "עיצוב", "priority": "גבוהה", "estimatedDuration": 30 },
+        { "title": "בחירת סגנון עיצוב", "category": "עיצוב", "priority": "בינונית", "estimatedDuration": 45 },
+        { "title": "איסוף תמונות השראה", "category": "עיצוב", "priority": "נמוכה", "estimatedDuration": 30 },
+        { "title": "קביעת תקציב", "category": "שדרוג", "priority": "גבוהה", "estimatedDuration": 30 },
+        { "title": "הכנת רשימת רכישות", "category": "רכישות", "priority": "גבוהה", "estimatedDuration": 40 },
+        { "title": "השוואת מוצרים", "category": "רכישות", "priority": "בינונית", "estimatedDuration": 60 },
+        { "title": "רכישת ציוד", "category": "רכישות", "priority": "גבוהה", "estimatedDuration": 60 },
+        { "title": "ביצוע והתקנה", "category": "התקנה", "priority": "גבוהה", "estimatedDuration": 180 },
+        { "title": "סידור החדר", "category": "סידור", "priority": "בינונית", "estimatedDuration": 45 },
+        { "title": "בדיקת התוצאה", "category": "שדרוג", "priority": "נמוכה", "estimatedDuration": 15 },
+        { "title": "סיכום הוצאות", "category": "משימות כלליות", "priority": "נמוכה", "estimatedDuration": 20 }
+      ]
+    },
+    {
+      "id": "tpl-closet-organize",
+      "type": "ארגון ארונות",
+      "name": "ארגון ארון",
+      "description": "ריקון, מיון וארגון חכם של ארונות",
+      "icon": "archive",
+      "tasks": [
+        { "title": "ריקון הארון", "category": "ארגון", "priority": "גבוהה", "estimatedDuration": 30 },
+        { "title": "מיון תכולה", "category": "מיון ופינוי", "priority": "גבוהה", "estimatedDuration": 45 },
+        { "title": "הפרדת פריטים שאינם בשימוש", "category": "מיון ופינוי", "priority": "בינונית", "estimatedDuration": 30 },
+        { "title": "ניקוי הארון", "category": "ניקיון", "priority": "גבוהה", "estimatedDuration": 30 },
+        { "title": "מדידת שטחי אחסון", "category": "ארגון", "priority": "נמוכה", "estimatedDuration": 15 },
+        { "title": "תכנון חלוקת התכולה", "category": "ארגון", "priority": "בינונית", "estimatedDuration": 20 },
+        { "title": "רכישת פתרונות אחסון", "category": "רכישות", "priority": "בינונית", "estimatedDuration": 45 },
+        { "title": "סידור מחדש", "category": "סידור", "priority": "גבוהה", "estimatedDuration": 45 }
+      ]
+    },
+    {
+      "id": "tpl-balcony-upgrade",
+      "type": "שדרוג מרפסת",
+      "name": "שדרוג מרפסת",
+      "description": "הפיכת המרפסת לפינת ישיבה ואירוח נעימה",
+      "icon": "sun",
+      "tasks": [
+        { "title": "צילום המצב הקיים", "category": "עיצוב", "priority": "נמוכה", "estimatedDuration": 10 },
+        { "title": "מדידת החלל", "category": "עיצוב", "priority": "גבוהה", "estimatedDuration": 20 },
+        { "title": "הגדרת אזורי ישיבה", "category": "עיצוב", "priority": "בינונית", "estimatedDuration": 30 },
+        { "title": "תכנון הצללה", "category": "שדרוג", "priority": "גבוהה", "estimatedDuration": 40 },
+        { "title": "תכנון תאורה", "category": "שדרוג", "priority": "בינונית", "estimatedDuration": 30 },
+        { "title": "בחירת ריהוט", "category": "רכישות", "priority": "גבוהה", "estimatedDuration": 60 },
+        { "title": "בחירת פתרונות פרטיות", "category": "שדרוג", "priority": "בינונית", "estimatedDuration": 30 },
+        { "title": "בחירת צמחייה ואביזרים", "category": "עיצוב", "priority": "נמוכה", "estimatedDuration": 45 },
+        { "title": "הגדרת תקציב", "category": "משימות כלליות", "priority": "גבוהה", "estimatedDuration": 20 },
+        { "title": "רכישות", "category": "רכישות", "priority": "גבוהה", "estimatedDuration": 90 },
+        { "title": "התקנה", "category": "התקנה", "priority": "גבוהה", "estimatedDuration": 120 },
+        { "title": "צילום התוצאה", "category": "עיצוב", "priority": "נמוכה", "estimatedDuration": 10 }
+      ]
+    },
+    {
+      "id": "tpl-renovation",
+      "type": "שיפוץ",
+      "name": "שיפוץ",
+      "description": "ניהול פרויקט שיפוץ מקיף מהתכנון ועד הגמר",
+      "icon": "hammer",
+      "tasks": [
+        { "title": "הגדרת היקף העבודה", "category": "שיפוץ", "priority": "דחופה", "estimatedDuration": 60 },
+        { "title": "מדידות", "category": "שיפוץ", "priority": "גבוהה", "estimatedDuration": 45 },
+        { "title": "תכנון", "category": "שיפוץ", "priority": "גבוהה", "estimatedDuration": 120 },
+        { "title": "קבלת הצעות מחיר", "category": "שיפוץ", "priority": "גבוהה", "estimatedDuration": 90 },
+        { "title": "בחירת בעלי מקצוע", "category": "שיפוץ", "priority": "גבוהה", "estimatedDuration": 60 },
+        { "title": "הגדרת תקציב", "category": "שיפוץ", "priority": "גבוהה", "estimatedDuration": 45 },
+        { "title": "רכישת חומרים", "category": "רכישות", "priority": "גבוהה", "estimatedDuration": 120 },
+        { "title": "תיאום מועדי עבודה", "category": "שיפוץ", "priority": "גבוהה", "estimatedDuration": 30 },
+        { "title": "ביצוע", "category": "שיפוץ", "priority": "דחופה", "estimatedDuration": 480 },
+        { "title": "בדיקת ליקויים", "category": "תיקונים", "priority": "גבוהה", "estimatedDuration": 60 },
+        { "title": "סיום וסיכום עלויות", "category": "משימות כלליות", "priority": "בינונית", "estimatedDuration": 30 }
+      ]
+    }
+  ]
+}

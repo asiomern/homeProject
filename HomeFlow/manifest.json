@@ -1,0 +1,27 @@
+{
+  "name": "HomeFlow - ניהול הבית",
+  "short_name": "HomeFlow",
+  "description": "מערכת לניהול, ארגון, תחזוקה ושדרוג הבית",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F3EF",
+  "theme_color": "#283C45",
+  "dir": "rtl",
+  "lang": "he",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

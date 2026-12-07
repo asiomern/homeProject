@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ollama AI Studio - ממשק ניהול ושיחה</title>
+  
+  <!-- Google Fonts: Inter, Heebo, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Markdown & Syntax Highlighting (CDN with graceful fallback) -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- ========================================================
+       SIDEBAR: LLM CONFIGURATION & PARAMETERS
+       ======================================================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-title">
+        <span class="icon">⚙️</span>
+        <span>הגדרות מודל ופרמטרים</span>
+      </div>
+      <button class="sidebar-close-btn" id="btnCloseSidebar" title="סגור תפריט">✕</button>
+    </div>
+
+    <div class="sidebar-content">
+
+      <!-- 1. Connection & Endpoint -->
+      <section class="settings-section">
+        <div class="section-title">
+          <span>📡</span>
+          <span>חיבור ל-Ollama</span>
+        </div>
+        <div class="connection-badge">
+          <div class="status-indicator">
+            <span class="status-dot" id="connectionDot"></span>
+            <span id="connectionText">בודק חיבור...</span>
+          </div>
+          <button class="btn-icon" id="btnRefreshConnection" title="רענן חיבור">🔄</button>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="baseUrlInput">כתובת שרת Ollama API</label>
+          <input type="text" id="baseUrlInput" class="text-input" value="http://localhost:11434" dir="ltr">
+          <span class="form-hint">פועל ישירות מול המחשב המקומי (ללא שרת מתווך)</span>
+        </div>
+      </section>
+
+      <!-- 2. Model Selection & Specs -->
+      <section class="settings-section">
+        <div class="section-title">
+          <span>🧠</span>
+          <span>בחירת מודל</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="modelSelect">מודל פעיל</label>
+          <select id="modelSelect" class="select-input" dir="ltr">
+            <option value="gemma3:1b">gemma3:1b</option>
+          </select>
+        </div>
+        <div class="model-info-box">
+          <div class="model-info-item">
+            <span class="model-info-label">משפחה:</span>
+            <span class="model-info-val" id="modelFamily">Gemma 3</span>
+          </div>
+          <div class="model-info-item">
+            <span class="model-info-label">פרמטרים:</span>
+            <span class="model-info-val" id="modelSize">1B</span>
+          </div>
+          <div class="model-info-item">
+            <span class="model-info-label">זיכרון מודל:</span>
+            <span class="model-info-val" id="modelContext">32K</span>
+          </div>
+          <div class="model-info-item">
+            <span class="model-info-label">קוונטיזציה:</span>
+            <span class="model-info-val" id="modelQuant">Q4_K_M</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. System Prompt -->
+      <section class="settings-section">
+        <div class="section-title">
+          <span>🎭</span>
+          <span>הוראת מערכת (System Prompt)</span>
+        </div>
+        <div class="form-group">
+          <textarea id="systemPrompt" class="textarea-input" placeholder="הגדר את האישיות והתפקיד של ה-AI..."></textarea>
+          <div class="prompts-chips">
+            <button class="prompt-chip" data-prompt="אתה עוזר AI מקצועי, אדיב ומדויק. ענה בעברית ברורה ומובנת.">עוזר כללי</button>
+            <button class="prompt-chip" data-prompt="אתה מהנדס תוכנה בכיר ומומחה Python. כתוב קוד נקי, מודרני, עם הסברים קצרים ומדויקים.">מומחה קוד</button>
+            <button class="prompt-chip" data-prompt="אתה מתרגם מקצועי דו-לשוני (עברית-אנגלית). תרגם באופן טבעי ומדויק תוך שמירה על ההקשר.">מתרגם</button>
+            <button class="prompt-chip" data-prompt="אתה מנטור עסקי ומנהל מוצר חד וחריף. תן תשובות ממוקדות בנקודות, עם דגש על ערך ופרקטיקה.">עסקי</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Core LLM Parameters -->
+      <section class="settings-section">
+        <div class="section-title">
+          <span>🎛️</span>
+          <span>פרמטרי ריצה (LLM Parameters)</span>
+        </div>
+
+        <!-- Context Window Size (num_ctx) -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>גודל חלון הקשר (Context Window)</span>
+            <span class="val-badge" id="numCtxVal">4,096</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="numCtxInput" class="slider-input" min="512" max="32768" step="512" value="4096">
+          </div>
+          <div class="presets-row">
+            <button class="preset-chip preset-ctx" data-val="2048">2K</button>
+            <button class="preset-chip preset-ctx active" data-val="4096">4K</button>
+            <button class="preset-chip preset-ctx" data-val="8192">8K</button>
+            <button class="preset-chip preset-ctx" data-val="16384">16K</button>
+            <button class="preset-chip preset-ctx" data-val="32768">32K</button>
+          </div>
+          <span class="form-hint">מספר הטוקנים המקסימלי שהמודל זוכר מהשיחה (`num_ctx`)</span>
+        </div>
+
+        <!-- Temperature -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>טמפרטורה (Temperature)</span>
+            <span class="val-badge" id="tempVal">0.70</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="tempInput" class="slider-input" min="0" max="2" step="0.05" value="0.7">
+          </div>
+          <div class="presets-row">
+            <button class="preset-chip preset-temp" data-val="0.2">🎯 מדויק / קוד (0.2)</button>
+            <button class="preset-chip preset-temp active" data-val="0.7">⚖️ מאוזן (0.7)</button>
+            <button class="preset-chip preset-temp" data-val="1.2">🎨 יצירתי (1.2)</button>
+          </div>
+          <span class="form-hint">ערך נמוך מספק תשובות עקביות ולוגיות, ערך גבוה מעודד יצירתיות וגיוון</span>
+        </div>
+
+        <!-- Top P -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Top-P (Nucleus Sampling)</span>
+            <span class="val-badge" id="topPVal">0.90</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="topPInput" class="slider-input" min="0.05" max="1" step="0.05" value="0.9">
+          </div>
+          <span class="form-hint">סינון טוקנים לפי סך הסתברות מצטבר (ברירת מחדל: 0.90)</span>
+        </div>
+
+        <!-- Top K -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>Top-K</span>
+            <span class="val-badge" id="topKVal">40</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="topKInput" class="slider-input" min="1" max="100" step="1" value="40">
+          </div>
+          <span class="form-hint">הגבלת בחירת המילה הבאה ל-K המילים הסבירות ביותר</span>
+        </div>
+
+        <!-- Max Output Tokens (num_predict) -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>מקסימום טוקנים לתשובה (Max Tokens)</span>
+            <span class="val-badge" id="maxTokensVal">2,048</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="maxTokensInput" class="slider-input" min="128" max="8192" step="128" value="2048">
+          </div>
+          <span class="form-hint">האורך המרבי של תשובת המודל (`num_predict`)</span>
+        </div>
+
+        <!-- Repeat Penalty -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>עונש על חזרתיות (Repeat Penalty)</span>
+            <span class="val-badge" id="repeatPenaltyVal">1.10</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="repeatPenaltyInput" class="slider-input" min="1.0" max="2.0" step="0.05" value="1.1">
+          </div>
+          <span class="form-hint">מונע מהמודל לחזור על אותם משפטים וביטויים</span>
+        </div>
+
+        <!-- Presence Penalty -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>עונש נוכחות (Presence Penalty)</span>
+            <span class="val-badge" id="presencePenaltyVal">0.0</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="presencePenaltyInput" class="slider-input" min="-2.0" max="2.0" step="0.1" value="0.0">
+          </div>
+          <span class="form-hint">מעודד את המודל להציג מושגים ונושאים חדשים</span>
+        </div>
+
+        <!-- Frequency Penalty -->
+        <div class="form-group">
+          <div class="form-label">
+            <span>עונש תדירות (Frequency Penalty)</span>
+            <span class="val-badge" id="frequencyPenaltyVal">0.0</span>
+          </div>
+          <div class="slider-container">
+            <input type="range" id="frequencyPenaltyInput" class="slider-input" min="-2.0" max="2.0" step="0.1" value="0.0">
+          </div>
+          <span class="form-hint">מפחית חזרה על אותן מילים ספציפיות לפי תדירותן</span>
+        </div>
+
+        <!-- Seed -->
+        <div class="form-group">
+          <label class="form-label" for="seedInput">גרעין אקראיות (Random Seed)</label>
+          <input type="number" id="seedInput" class="text-input" value="-1" dir="ltr" placeholder="-1 (אקראי)">
+          <span class="form-hint">הגדר מספר קבוע כדי לקבל תשובות עקביות ומשוחזרות בדיוק</span>
+        </div>
+
+        <!-- Stop Sequences -->
+        <div class="form-group">
+          <label class="form-label" for="stopInput">רצפי עצירה (Stop Sequences)</label>
+          <input type="text" id="stopInput" class="text-input" dir="ltr" placeholder="User:, \n\n (מופרד בפסיק)">
+          <span class="form-hint">ביטויים שברגע הופעתם המודל יפסיק מיד את הפקת הטקסט</span>
+        </div>
+
+      </section>
+
+      <!-- Reset Settings -->
+      <button class="btn-reset" id="btnResetSettings">
+        <span>🔄</span>
+        <span>איפוס פרמטרים לברירת מחדל</span>
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- ========================================================
+       MAIN CHAT INTERFACE
+       ======================================================== -->
+  <main class="chat-container">
+
+    <!-- Top Navbar -->
+    <header class="chat-navbar">
+      <div class="navbar-brand">
+        <div class="brand-logo">✨</div>
+        <div class="brand-details">
+          <h1 class="brand-title">Ollama AI Studio</h1>
+          <span class="brand-subtitle">ממשק Web קל-משקל ללא שרת</span>
+        </div>
+      </div>
+
+      <div class="navbar-actions">
+        <div class="pill-badge" title="מודל פעיל">
+          <span>מודל:</span>
+          <span class="pill-val" id="activeModelBadge">gemma3:1b</span>
+        </div>
+        <div class="pill-badge" title="מהירות יצירה אחרונה">
+          <span>מהירות:</span>
+          <span class="pill-val" id="speedStatBadge">—</span>
+        </div>
+
+        <button class="btn-secondary" id="btnNewChat" title="נקה והתחל שיחה חדשה">
+          <span>🧹</span>
+          <span>שיחה חדשה</span>
+        </button>
+
+        <button class="btn-secondary" id="btnExportChat" title="שמור והורד שיחה כקובץ Markdown">
+          <span>📥</span>
+          <span>ייצוא</span>
+        </button>
+
+        <button class="btn-secondary btn-toggle-sidebar" id="btnToggleSidebar" title="פתח/סגור הגדרות">
+          <span>⚙️</span>
+          <span>הגדרות</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Chat Messages Scrollable Area -->
+    <section class="chat-messages" id="chatMessages">
+      <div class="chat-wrapper" id="chatWrapper">
+
+        <!-- Welcome Empty State Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">🦙</div>
+          <h2 class="welcome-title">שלום! במה אוכל לעזור לך היום?</h2>
+          <p class="welcome-desc">
+            הממשק מחובר ישירות למנוע Ollama המקומי שלך. כל המידע נשאר במחשב שלך בלבד.
+            ניתן לכוונן בזמן אמת את גודל ההקשר, הטמפרטורה, עונשי חזרתיות ועוד בחלונית ההגדרות.
+          </p>
+
+          <div class="welcome-cards">
+            <div class="welcome-card" data-prompt="הסבר לי איך פועל Gemma 3 ומה היתרונות של ארכיטקטורה זו?">
+              <div class="welcome-card-title">💡 הסבר על Gemma 3</div>
+              <div class="welcome-card-desc">למד על מודל השפה של גוגל ומאפייניו</div>
+            </div>
+            <div class="welcome-card" data-prompt="כתוב סקריפט Python יעיל שמבצע ניתוח של קובץ JSON ומחלץ סטטיסטיקות בסיסיות.">
+              <div class="welcome-card-title">🐍 כתיבת קוד Python</div>
+              <div class="welcome-card-desc">יצירת פונקציות וסקריפטים מדויקים</div>
+            </div>
+            <div class="welcome-card" data-prompt="הסבר מה ההבדל בין Temperature לבין Top-P בעבודה עם מודלי שפה?">
+              <div class="welcome-card-title">🎛️ הבנת פרמטרי LLM</div>
+              <div class="welcome-card-desc">איך משפיעים הפרמטרים על תוצאות המודל</div>
+            </div>
+            <div class="welcome-card" data-prompt="בנה רעיון לפרויקט AI יישומי המשלב מודל שפה מקומי עם כלי פרודוקטיביות.">
+              <div class="welcome-card-title">🚀 סיעור מוחות לפרויקט</div>
+              <div class="welcome-card-desc">רעיונות לפיתוחים חכמים מבוססי AI</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Input Bar Area -->
+    <footer class="chat-input-container">
+      <div class="chat-input-wrapper">
+        <textarea 
+          id="chatTextarea" 
+          class="chat-textarea" 
+          placeholder="הקלד הודעה ל-Ollama... (Enter לשליחה, Shift+Enter לשורה חדשה)" 
+          rows="1"
+          dir="auto"></textarea>
+        
+        <div class="chat-input-footer">
+          <div class="input-hint">
+            <span id="charCount">0 תווים</span>
+            <span>•</span>
+            <span>שידור חי (Streaming) מופעל</span>
+          </div>
+          <div class="input-controls">
+            <button class="btn-stop" id="btnStop">
+              <span>⏹️</span>
+              <span>עצור</span>
+            </button>
+            <button class="btn-send" id="btnSend">
+              <span>שלח</span>
+              <span>⬅️</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+</div>
+
+<!-- ========================================================
+     CORS / LOCAL CONNECTION DIAGNOSTIC MODAL
+     ======================================================== -->
+<div class="modal-overlay" id="corsModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span>⚠️</span>
+        <span>נדרשת הגדרת הרשאת גישה (CORS) לדפדפן</span>
+      </div>
+      <button class="btn-icon" id="btnCloseModal">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>
+        פתחת את הדף ישירות כקובץ (<code>file:///</code>). כברירת מחדל, Ollama חוסמת פניות ישירות מקובץ מקומי מטעמי אבטחה של הדפדפן.
+      </p>
+      <p><strong>יש לך שתי דרכים פשוטות לפתור זאת:</strong></p>
+      
+      <div>
+        <strong>אפשרות 1 (מומלצת ומהירה ביותר ללא שינוי הגדרות):</strong>
+        <p>פתח את התיקייה בדפדפן דרך שרת מקומי זעיר בלחיצה כפולה על <code>start-web-ui.bat</code> או הרץ בטרמינל:</p>
+        <div class="code-snippet">python -m http.server 3000</div>
+        <p>ולאחר מכן פתח בדפדפן: <code>http://localhost:3000</code> (Ollama מאשרת חיבור זה מיד!).</p>
+      </div>
+
+      <div>
+        <strong>אפשרות 2 (אם ברצונך לפתוח ישירות בלחיצה כפולה על index.html):</strong>
+        <p>הגדר משתנה סביבה במערכת ההפעלה Windows:</p>
+        <div class="code-snippet">setx OLLAMA_ORIGINS "*"</div>
+        <p>והפעל מחדש את שירות Ollama (צא מהסמל בשורת המשימות והפעל שוב).</p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" onclick="checkConnection(true)">נסה להתחבר שוב 🔄</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
